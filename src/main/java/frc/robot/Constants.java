@@ -7,7 +7,9 @@ public final class Constants {
   //generic constants relating to the robot
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
-    public static final int AutoAlign=1;
+    public static final int AutoAlign=3;
+    public static final int AutoAlign2=2;
+    public static final int alignCommand=1;
   }
   public static class LimelightConstants {
     public static final String llName = "limelight";
@@ -19,11 +21,11 @@ public final class Constants {
   }
   public static class AutoAlignConstants {
     //x PID Constants
-    public static final double kPX = 3;
+    public static final double kPX = 4.9;
     public static final double kIX = 0.0;
     public static final double kDX = 0.0;
     //y PID Constants
-    public static final double kPY = 3;
+    public static final double kPY = 4.9;
     public static final double kIY = 0.0;
     public static final double kDY = 0.0;
     //rotation PID Constants
@@ -35,9 +37,9 @@ public final class Constants {
     public static final double MinSpeed =1;
 
     public static final double MaxAngularSpeed = Math.PI*1.5;
-    public static final double[] targetX = {0.0, 0.0, 0.0};
-    public static final double[] targetY = {0.0, 0.0, 0.0};
-    public static final double[] targetRotation = {0.0, 0.0, 0.0};
+    public static final double[] targetX = {0.0, 3.54, 0.0};
+    public static final double[] targetY = {0.0, 3.88, 0.0};
+    public static final double[] targetRotation = {90, 0.0, 0.0};
   }
   
 }

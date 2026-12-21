@@ -53,6 +53,14 @@ public class RobotContainer {
             .whileTrue(
                 drivetrain.runRepeatedly(() -> align.Align(drivetrain, drive,0)).named("Auto Align")
             );
+        m_driverController.button(Constants.OperatorConstants.AutoAlign2)
+            .whileTrue(
+                drivetrain.runRepeatedly(() -> align.Align(drivetrain, drive,1)).named("Auto Align")
+            );
+        m_driverController.button(Constants.OperatorConstants.alignCommand)
+            .onTrue(align.alignCommand(drivetrain, drive));
+
+
 
         drivetrain.registerTelemetry(logger::telemeterize);
     }
