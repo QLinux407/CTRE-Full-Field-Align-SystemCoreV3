@@ -5,6 +5,7 @@ import org.wpilib.command3.button.RobotModeTriggers;
 
 import frc.robot.Constants;
 import frc.robot.Robot;
+import frc.robot.Opmodes.Autos.AutoCommands;
 
 public final class ButtonBindings {
     private ButtonBindings() {}
@@ -40,6 +41,7 @@ public final class ButtonBindings {
         // Auto-align command on press
         driver.button(Constants.OperatorConstants.alignCommand)
             .onTrue(robot.align.alignCommand(robot.drivetrain, robot.drive));
+        
     }
 
     

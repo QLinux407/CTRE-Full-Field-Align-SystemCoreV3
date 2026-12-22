@@ -21,11 +21,11 @@ public final class Constants {
   }
   public static class AutoAlignConstants {
     //x PID Constants
-    public static final double kPX = 4.9;
+    public static final double kPX = 6;
     public static final double kIX = 0.0;
     public static final double kDX = 0.0;
     //y PID Constants
-    public static final double kPY = 4.9;
+    public static final double kPY = 6;
     public static final double kIY = 0.0;
     public static final double kDY = 0.0;
     //rotation PID Constants
@@ -40,6 +40,9 @@ public final class Constants {
     public static final double[] targetX = {0.0, 3.54, 0.0};
     public static final double[] targetY = {0.0, 3.88, 0.0};
     public static final double[] targetRotation = {90, 0.0, 0.0};
+  }
+  public static class CID {
+    public static final int motor=14;
   }
   
 }

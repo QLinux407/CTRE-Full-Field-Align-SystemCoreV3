@@ -17,6 +17,7 @@ import org.wpilib.framework.OpModeRobot;
 import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.smartdashboard.Field2d;
 import org.wpilib.telemetry.Telemetry;
+import org.wpilib.tunable.TunableBoolean;
 import org.wpilib.tunable.TunableDouble;
 import org.wpilib.tunable.Tunables;
 
@@ -47,6 +48,8 @@ public class Robot extends OpModeRobot {
     private final TunableDouble X = Tunables.addDouble("X Pose", 0);
     private final TunableDouble Y = Tunables.addDouble("Y Pose", 0);
     private final TunableDouble rotation = Tunables.addDouble("Rotation Pose", 0);
+    private final TunableBoolean Aligning = Tunables.addBoolean("Aligning", false);
+    
 
     /* log and replay timestamp and joystick data */
     private final HootAutoReplay m_timeAndJoystickReplay = new HootAutoReplay()
