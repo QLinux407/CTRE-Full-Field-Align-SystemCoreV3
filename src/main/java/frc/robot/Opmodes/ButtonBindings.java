@@ -5,13 +5,13 @@ import org.wpilib.command3.button.RobotModeTriggers;
 
 import frc.robot.Constants;
 import frc.robot.Robot;
-import frc.robot.Opmodes.Autos.AutoCommands;
+
 
 public final class ButtonBindings {
     private ButtonBindings() {}
 
     
-    public static void configureMainTeleop(CommandGamepad driver, Robot robot) {
+    public static void mainTeleopButtons(CommandGamepad driver, Robot robot) {
         // Default teleop drive
         robot.drivetrain.setDefaultCommand(
             robot.drivetrain.applyRequest("Teleop Drive", () ->
@@ -41,6 +41,10 @@ public final class ButtonBindings {
         // Auto-align command on press
         driver.button(Constants.OperatorConstants.alignCommand)
             .onTrue(robot.align.alignCommand(robot.drivetrain, robot.drive));
+        driver.button(Constants.OperatorConstants.runMotor)
+            .onTrue(robot.m_motorSystem.setSpeedCommand(1));
+        driver.button(Constants.OperatorConstants.stopMotor)
+            .onTrue(robot.m_motorSystem.setSpeedCommand(0));
         
     }
 

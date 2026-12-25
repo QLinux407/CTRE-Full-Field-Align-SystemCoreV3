@@ -1,14 +1,14 @@
 package frc.robot.Opmodes.Autos;
 
 import org.wpilib.command3.Command;
-import org.wpilib.tunable.TunableBackend;
+
 import org.wpilib.tunable.TunableBoolean;
-import org.wpilib.tunable.Tunables;
+
 
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import frc.robot.Robot;
-import frc.robot.subsystems.AutoAlign;
+
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 
 public class AutoCommands {
@@ -44,7 +44,7 @@ public class AutoCommands {
                     coroutine.yield();
                 }
                 targetX=6.2;
-                targetY=5.6;
+                targetY=5.;
                 targetRot=-45;
                 //bump
                 while((Math.hypot(drivetrain.getState().Pose.getX() - targetX, drivetrain.getState().Pose.getY() - targetY) > 0.05)||(Math.abs(drivetrain.getState().Pose.getRotation().getDegrees()-targetRot)>4)){

@@ -1,6 +1,7 @@
 {
   "DS": {"window": {"visible": false}},
   "Display": {"window": {"visible": false}},
+  "Joysticks": {"window": {"visible": false}},
   "System Joysticks": {"window": {"enabled": false}},
   "keyboardJoysticks": [{
     "axisConfig": [{
@@ -16,8 +17,8 @@
       "keyRate": 0.01
     }],
     "axisCount": 3,
-    "buttonCount": 4,
-    "buttonKeys": [571, 569, 548, 567],
+    "buttonCount": 7,
+    "buttonKeys": [571, 569, 548, 567, -1, 541, 542],
     "povConfig": [{
       "keyDown": 614,
       "keyDownLeft": 613,

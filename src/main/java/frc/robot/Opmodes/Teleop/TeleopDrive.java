@@ -2,10 +2,10 @@ package frc.robot.Opmodes.Teleop;
 
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandGamepad;
-import org.wpilib.command3.button.RobotModeTriggers;
+
 import org.wpilib.opmode.PeriodicOpMode;
 import org.wpilib.opmode.Teleop;
-import org.wpilib.opmode.Autonomous;
+
 import frc.robot.Constants;
 import frc.robot.Robot;
 import frc.robot.Opmodes.ButtonBindings;
@@ -17,10 +17,10 @@ public class TeleopDrive extends PeriodicOpMode {
             new CommandGamepad(Constants.OperatorConstants.kDriverControllerPort);
 
     public TeleopDrive(Robot robot) {
-        ButtonBindings.configureMainTeleop(m_driverController, robot);
+        ButtonBindings.mainTeleopButtons(m_driverController, robot);
         this.robot = robot;
 
-        }
+    }
 
     @Override
     public void disabledPeriodic() {
@@ -36,6 +36,7 @@ public class TeleopDrive extends PeriodicOpMode {
     @Override
     public void periodic() {
         robot.updateVisionAndTelemetry();
+        
     }
 
     @Override

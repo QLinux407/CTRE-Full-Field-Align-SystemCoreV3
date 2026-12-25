@@ -24,6 +24,7 @@ import org.wpilib.tunable.Tunables;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.AutoAlign;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
+import frc.robot.subsystems.MotorSystem;
 import frc.robot.util.LimelightHelpers;
 import frc.robot.util.ToBlue;
 
@@ -49,6 +50,7 @@ public class Robot extends OpModeRobot {
     private final TunableDouble Y = Tunables.addDouble("Y Pose", 0);
     private final TunableDouble rotation = Tunables.addDouble("Rotation Pose", 0);
     private final TunableBoolean Aligning = Tunables.addBoolean("Aligning", false);
+    public final MotorSystem m_motorSystem = new MotorSystem();
     
 
     /* log and replay timestamp and joystick data */
@@ -84,23 +86,53 @@ public class Robot extends OpModeRobot {
         LimelightHelpers.PoseEstimate blueLL4 = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2(Constants.LimelightConstants.llName4);
         LimelightHelpers.PoseEstimate redLL4  = LimelightHelpers.getBotPoseEstimate_wpiRed_MegaTag2(Constants.LimelightConstants.llName4);
 
-        if (blueLL1 == null || blueLL1.tagCount == 0) { blueLL1 = null; redLL1 = null; }
-        if (blueLL2 == null || blueLL2.tagCount == 0) { blueLL2 = null; redLL2 = null; }
-        if (blueLL3 == null || blueLL3.tagCount == 0) { blueLL3 = null; redLL3 = null; }
-        if (blueLL4 == null || blueLL4.tagCount == 0) { blueLL4 = null; redLL4 = null; }
+        if (blueLL1 == null || blueLL1.tagCount == 0) {
+            blueLL1 = null; 
+            redLL1 = null;
+        }
+        if (blueLL2 == null || blueLL2.tagCount == 0) {
+            blueLL2 = null;
+            redLL2 = null;
+        }
+        if (blueLL3 == null || blueLL3.tagCount == 0) {
+            blueLL3 = null;
+            redLL3 = null;
+        }
+        if (blueLL4 == null || blueLL4.tagCount == 0) {
+            blueLL4 = null;
+            redLL4 = null; 
+        }
 
-        if (alliance.isPresent()) {
+        boolean isSpinningTooFast = Math.abs(gyro[1]) > 720.0;
+
+        if (alliance.isPresent()&&!isSpinningTooFast) {
             if (alliance.get() == Alliance.RED) {
-                if (redLL1 != null) drivetrain.addVisionMeasurement(redLL1.pose, redLL1.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
-                if (redLL2 != null) drivetrain.addVisionMeasurement(redLL2.pose, redLL2.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
-                if (redLL3 != null) drivetrain.addVisionMeasurement(redLL3.pose, redLL3.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
-                if (redLL4 != null) drivetrain.addVisionMeasurement(redLL4.pose, redLL4.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                if (redLL1 != null){
+                    drivetrain.addVisionMeasurement(redLL1.pose, redLL1.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                } 
+                if (redLL2 != null){
+                    drivetrain.addVisionMeasurement(redLL2.pose, redLL2.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                } 
+                if (redLL3 != null){
+                    drivetrain.addVisionMeasurement(redLL3.pose, redLL3.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                } 
+                if (redLL4 != null){
+                    drivetrain.addVisionMeasurement(redLL4.pose, redLL4.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                } 
             }
             if (alliance.get() == Alliance.BLUE) {
-                if (blueLL1 != null) drivetrain.addVisionMeasurement(blueLL1.pose, blueLL1.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
-                if (blueLL2 != null) drivetrain.addVisionMeasurement(blueLL2.pose, blueLL2.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
-                if (blueLL3 != null) drivetrain.addVisionMeasurement(blueLL3.pose, blueLL3.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
-                if (blueLL4 != null) drivetrain.addVisionMeasurement(blueLL4.pose, blueLL4.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                if (blueLL1 != null){
+                    drivetrain.addVisionMeasurement(blueLL1.pose, blueLL1.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                } 
+                if (blueLL2 != null){
+                    drivetrain.addVisionMeasurement(blueLL2.pose, blueLL2.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                } 
+                if (blueLL3 != null){
+                    drivetrain.addVisionMeasurement(blueLL3.pose, blueLL3.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                } 
+                if (blueLL4 != null){
+                    drivetrain.addVisionMeasurement(blueLL4.pose, blueLL4.timestampSeconds, VecBuilder.fill(0.7, 0.7, 9999999));
+                }
             }
         }
 
@@ -111,12 +143,10 @@ public class Robot extends OpModeRobot {
         } else {
             m_fieldTrue.setRobotPose(currentPose);
         }
-
+        
         Telemetry.log("Field Alliance", m_fieldAllianceSide);
         Telemetry.log("Field True", m_fieldTrue);
-        X.set(currentPose.getX());
-        Y.set(currentPose.getY());
-        rotation.set(currentPose.getRotation().getDegrees());
+        
 
         m_timeAndJoystickReplay.update();
         Scheduler.getDefault().run();
@@ -125,6 +155,8 @@ public class Robot extends OpModeRobot {
     public void setLimelightDisabledMode() {
         LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName, 1);
         LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName2, 1);
+        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName3, 1);
+        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName4, 1);
     }
 
     public void setLimelightEnabledMode() {
