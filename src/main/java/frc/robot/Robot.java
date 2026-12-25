@@ -60,7 +60,7 @@ public class Robot extends OpModeRobot {
 
     public Robot() {
         drivetrain.registerTelemetry(logger::telemeterize);
-        Telemetry.log("Field Alliance", m_fieldAllianceSide);
+        Telemetry.log("Align Selection", m_fieldAllianceSide);
         Telemetry.log("Field True", m_fieldTrue);
         Telemetry.log("Selection", 0);
     }

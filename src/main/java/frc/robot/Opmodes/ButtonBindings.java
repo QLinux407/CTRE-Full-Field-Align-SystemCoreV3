@@ -28,19 +28,15 @@ public final class ButtonBindings {
         );
 
         // Auto-align while held
-        driver.button(Constants.OperatorConstants.AutoAlign)
-            .whileTrue(
-                robot.drivetrain.runRepeatedly(() -> robot.align.Align(robot.drivetrain, robot.drive, 0))
-                    .named("Auto Align")
-            );
+        
         driver.button(Constants.OperatorConstants.AutoAlign2)
             .whileTrue(
-                robot.drivetrain.runRepeatedly(() -> robot.align.Align(robot.drivetrain, robot.drive, 1))
+                robot.drivetrain.runRepeatedly(() -> robot.align.goTo(robot.drivetrain, robot.drive, 
+                                                     Constants.AlignLocationConstants.PosOneX,
+                                                     Constants.AlignLocationConstants.PosOneY,
+                                                     Constants.AlignLocationConstants.PosOneRot))
                     .named("Auto Align")
             );
-        // Auto-align command on press
-        driver.button(Constants.OperatorConstants.alignCommand)
-            .onTrue(robot.align.alignCommand(robot.drivetrain, robot.drive));
         driver.button(Constants.OperatorConstants.runMotor)
             .onTrue(robot.m_motorSystem.setSpeedCommand(1));
         driver.button(Constants.OperatorConstants.stopMotor)

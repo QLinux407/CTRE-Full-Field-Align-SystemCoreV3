@@ -46,5 +46,12 @@ public final class Constants {
   public static class CID {
     public static final int motor=14;
   }
+  public static class AlignLocationConstants {
+    public static final double PosOneX = 0;
+    public static final double PosOneY = 0;
+    public static final double PosOneRot = 0;
+  
+    
+  }
   
 }
