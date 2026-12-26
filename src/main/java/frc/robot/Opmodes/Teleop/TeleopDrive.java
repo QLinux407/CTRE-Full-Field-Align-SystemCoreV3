@@ -63,7 +63,7 @@ public class TeleopDrive extends PeriodicOpMode {
     public void periodic() {
         var allianceOpt = MatchState.getAlliance();
         alliance = !(allianceOpt.isPresent() && allianceOpt.get() == Alliance.RED);
-
+        
         double[] gyro = robot.drivetrain.GyroGet();
 
         FL.update(gyro);

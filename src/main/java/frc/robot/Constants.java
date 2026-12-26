@@ -31,14 +31,14 @@ public final class Constants {
     public static final double kIY = 0.0;
     public static final double kDY = 0.0;
     //rotation PID Constants
-    public static final double kPRotation = 0.1;
+    public static final double kPRotation = 0.15;
     public static final double kIRotation = 0.0;
     public static final double kDRotation = 0.0;
 
-    public static final double MaxSpeed =6;
+    public static final double MaxSpeed =4;
     
 
-    public static final double MaxAngularSpeed = Math.PI*1.5;
+    public static final double MaxAngularSpeed = Math.PI*2;
     public static final double[] targetX = {0.0, 3.54, 0.0};
     public static final double[] targetY = {0.0, 3.88, 0.0};
     public static final double[] targetRotation = {90, 0.0, 0.0};
