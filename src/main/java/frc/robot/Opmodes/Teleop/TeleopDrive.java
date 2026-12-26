@@ -84,7 +84,7 @@ public class TeleopDrive extends PeriodicOpMode {
             robot.drivetrain.addVisionMeasurement(BL.pose(alliance), BL.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
         }
         m_fieldTrue.setRobotPose(robot.drivetrain.getPose());
-        if(allianceOpt.get() == Alliance.BLUE){
+        if(!(alliance)){
             m_fieldTrue.setRobotPose(m_toBlue.convert(robot.drivetrain.getPose()));
         }
         
