@@ -14,10 +14,10 @@ public final class Constants {
     public static final int stopMotor = 6;
   }
   public static class LimelightConstants {
-    public static final String llName = "limelight";
-    public static final String llName2 = "Limelight";
-    public static final String llName3 = "Limelight";
-    public static final String llName4 = "Limelight";
+    public static final String llName = "limelight-orange";
+    public static final String llName2 = "limelight-yellow";
+    public static final String llName3 = "limelight-green";
+    public static final String llName4 = "limelight-blue"; 
     public static final double fieldX = 16.54;
     public static final double fieldY = 8.02;
   }
