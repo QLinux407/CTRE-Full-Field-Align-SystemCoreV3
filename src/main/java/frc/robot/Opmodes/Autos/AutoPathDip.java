@@ -37,7 +37,7 @@ public class AutoPathDip extends PeriodicOpMode {
 
     @Override
     public void periodic() {
-        robot.updateVisionAndTelemetry();
+        Scheduler.getDefault().run();
     }
 
     @Override

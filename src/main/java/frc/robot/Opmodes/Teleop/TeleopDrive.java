@@ -2,9 +2,13 @@ package frc.robot.Opmodes.Teleop;
 
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandGamepad;
-
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchState;
+import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.opmode.PeriodicOpMode;
 import org.wpilib.opmode.Teleop;
+import org.wpilib.smartdashboard.Field2d;
+import org.wpilib.telemetry.Telemetry;
 
 import frc.robot.Constants;
 import frc.robot.Robot;
@@ -14,48 +18,75 @@ import frc.robot.util.LimelightObject;
 @Teleop(name = "Main Teleop")
 public class TeleopDrive extends PeriodicOpMode {
     private final Robot robot;
-    LimelightObject FL = new LimelightObject(Constants.LimelightConstants.llName);
-    LimelightObject FR = new LimelightObject(Constants.LimelightConstants.llName2);
-    LimelightObject BL = new LimelightObject(Constants.LimelightConstants.llName3);
-    LimelightObject BR = new LimelightObject(Constants.LimelightConstants.llName4);
+    private final LimelightObject FL = new LimelightObject(Constants.LimelightConstants.llName);
+    private final LimelightObject FR = new LimelightObject(Constants.LimelightConstants.llName2);
+    private final LimelightObject BL = new LimelightObject(Constants.LimelightConstants.llName3);
+    private final LimelightObject BR = new LimelightObject(Constants.LimelightConstants.llName4);
+
+    private boolean alliance = true;
+    private boolean disabledIMUModeSet = false;
+    private final Field2d m_fieldTarget = new Field2d();
+
     private final CommandGamepad m_driverController =
             new CommandGamepad(Constants.OperatorConstants.kDriverControllerPort);
 
     public TeleopDrive(Robot robot) {
-        ButtonBindings.mainTeleopButtons(m_driverController, robot);
         this.robot = robot;
-        
+        Telemetry.log("Target Field", m_fieldTarget);
+        ButtonBindings.mainTeleopButtons(m_driverController, robot, m_fieldTarget);
     }
 
     @Override
     public void disabledPeriodic() {
-        FL.setIMU(1);
-        FR.setIMU(1);
-        BL.setIMU(1);
-        BR.setIMU(1);
+        if (!disabledIMUModeSet) {
+            FL.setIMU(1);
+            FR.setIMU(1);
+            BL.setIMU(1);
+            BR.setIMU(1);
+            disabledIMUModeSet = true;
+        }
     }
 
     @Override
     public void start() {
-       
-    }
-
-    @Override
-    public void periodic() {
+        disabledIMUModeSet = false;
         FL.setIMU(4);
         FR.setIMU(4);
         BL.setIMU(4);
         BR.setIMU(4);
-        FL.update(robot.drivetrain.GyroGet());
-        FR.update(robot.drivetrain.GyroGet());
-        BL.update(robot.drivetrain.GyroGet());
-        BR.update(robot.drivetrain.GyroGet());
-        
+    }
+
+    @Override
+    public void periodic() {
+        var allianceOpt = MatchState.getAlliance();
+        alliance = !(allianceOpt.isPresent() && allianceOpt.get() == Alliance.RED);
+
+        double[] gyro = robot.drivetrain.GyroGet();
+
+        FL.update(gyro);
+        FR.update(gyro);
+        BL.update(gyro);
+        BR.update(gyro);
+
+        if (FL.isNotNull(alliance, gyro) && FL.pose(alliance) != null) {
+            robot.drivetrain.addVisionMeasurement(FL.pose(alliance), FL.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
+        }
+        if (FR.isNotNull(alliance, gyro) && FR.pose(alliance) != null) {
+            robot.drivetrain.addVisionMeasurement(FR.pose(alliance), FR.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
+        }
+        if (BR.isNotNull(alliance, gyro) && BR.pose(alliance) != null) {
+            robot.drivetrain.addVisionMeasurement(BR.pose(alliance), BR.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
+        }
+        if (BL.isNotNull(alliance, gyro) && BL.pose(alliance) != null) {
+            robot.drivetrain.addVisionMeasurement(BL.pose(alliance), BL.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
+        }
+
+        Telemetry.log("Target Field", m_fieldTarget);
+        Scheduler.getDefault().run();
     }
 
     @Override
     public void end() {
         Scheduler.getDefault().cancelAll();
-        
     }
 }
