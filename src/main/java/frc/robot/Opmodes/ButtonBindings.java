@@ -9,6 +9,11 @@ import org.wpilib.smartdashboard.Field2d;
 
 import frc.robot.Constants;
 import frc.robot.Robot;
+import org.wpilib.telemetry.Telemetry;
+
+
+
+
 
 public final class ButtonBindings {
     private ButtonBindings() {}
@@ -44,16 +49,19 @@ public final class ButtonBindings {
         
         driver.button(Constants.OperatorConstants.alignCommand)
             .onTrue(
+                
                 Command.noRequirements(coroutine -> {
-                targetIndex[0] = (targetIndex[0] + 1) % Constants.AutoAlignConstants.targetX.length;
-
-                targetField.setRobotPose(new Pose2d(
-                    Constants.AutoAlignConstants.targetX[targetIndex[0]],
-                    Constants.AutoAlignConstants.targetY[targetIndex[0]],
-                    Rotation2d.fromDegrees(Constants.AutoAlignConstants.targetRotation[targetIndex[0]])
-                ));
-            }).named("Cycle Target Pose")
-        );
+                    System.out.println("robot");
+                    targetIndex[0] = (targetIndex[0] + 1) % Constants.AutoAlignConstants.targetX.length;
+                    
+                    targetField.setRobotPose(new Pose2d(
+                        Constants.AutoAlignConstants.targetX[targetIndex[0]],
+                        Constants.AutoAlignConstants.targetY[targetIndex[0]],
+                        Rotation2d.fromDegrees(Constants.AutoAlignConstants.targetRotation[targetIndex[0]])
+                    ));
+                    Telemetry.log("Target Field",targetField);
+                }).named("Cycle Target Pose")
+            );
 
         // Button 2: while held, auto-align to the currently selected target on targetField
         driver.button(Constants.OperatorConstants.AutoAlign2)

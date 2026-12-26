@@ -200,4 +200,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Me
         returnVar[5] = this.getPigeon2().getAngularVelocityXWorld().getValueAsDouble();
         return returnVar;
     }
+    public Pose2d getPose(){
+        return this.getState().Pose;
+    }
 }

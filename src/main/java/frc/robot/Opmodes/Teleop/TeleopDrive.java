@@ -14,6 +14,7 @@ import frc.robot.Constants;
 import frc.robot.Robot;
 import frc.robot.Opmodes.ButtonBindings;
 import frc.robot.util.LimelightObject;
+import frc.robot.util.ToBlue;
 
 @Teleop(name = "Main Teleop")
 public class TeleopDrive extends PeriodicOpMode {
@@ -26,6 +27,8 @@ public class TeleopDrive extends PeriodicOpMode {
     private boolean alliance = true;
     private boolean disabledIMUModeSet = false;
     private final Field2d m_fieldTarget = new Field2d();
+    private final Field2d m_fieldTrue = new Field2d();
+    private final ToBlue m_toBlue = new ToBlue();
 
     private final CommandGamepad m_driverController =
             new CommandGamepad(Constants.OperatorConstants.kDriverControllerPort);
@@ -80,8 +83,12 @@ public class TeleopDrive extends PeriodicOpMode {
         if (BL.isNotNull(alliance, gyro) && BL.pose(alliance) != null) {
             robot.drivetrain.addVisionMeasurement(BL.pose(alliance), BL.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
         }
-
-        Telemetry.log("Target Field", m_fieldTarget);
+        m_fieldTrue.setRobotPose(robot.drivetrain.getPose());
+        if(allianceOpt.get() == Alliance.BLUE){
+            m_fieldTrue.setRobotPose(m_toBlue.convert(robot.drivetrain.getPose()));
+        }
+        
+        Telemetry.log("Field True", m_fieldTrue);
         Scheduler.getDefault().run();
     }
 
