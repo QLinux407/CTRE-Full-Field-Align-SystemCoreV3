@@ -25,6 +25,7 @@ import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.AutoAlign;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.MotorSystem;
+
 import frc.robot.util.LimelightHelpers;
 import frc.robot.util.ToBlue;
 
@@ -51,6 +52,7 @@ public class Robot extends OpModeRobot {
     private final TunableDouble rotation = Tunables.addDouble("Rotation Pose", 0);
     private final TunableBoolean Aligning = Tunables.addBoolean("Aligning", false);
     public final MotorSystem m_motorSystem = new MotorSystem();
+    
     
 
     /* log and replay timestamp and joystick data */
@@ -152,17 +154,5 @@ public class Robot extends OpModeRobot {
         Scheduler.getDefault().run();
     }
 
-    public void setLimelightDisabledMode() {
-        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName, 1);
-        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName2, 1);
-        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName3, 1);
-        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName4, 1);
-    }
-
-    public void setLimelightEnabledMode() {
-        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName, 4);
-        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName2, 4);
-        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName3, 4);
-        LimelightHelpers.SetIMUMode(Constants.LimelightConstants.llName4, 4);
-    }
+    
 }

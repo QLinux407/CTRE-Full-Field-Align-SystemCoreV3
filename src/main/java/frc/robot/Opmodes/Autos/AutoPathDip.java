@@ -24,13 +24,12 @@ public class AutoPathDip extends PeriodicOpMode {
 
     @Override
     public void disabledPeriodic() {
-        robot.setLimelightDisabledMode();
-        robot.updateVisionAndTelemetry();
+        
     }
 
     @Override
     public void start() {
-        robot.setLimelightEnabledMode();
+        
         Scheduler.getDefault().schedule(
             AutoCommands.alignCommand(robot.drivetrain, robot.drive,robot,align)
         );
@@ -44,6 +43,6 @@ public class AutoPathDip extends PeriodicOpMode {
     @Override
     public void end() {
         Scheduler.getDefault().cancelAll();
-        robot.setLimelightDisabledMode();
+        
     }
 }
