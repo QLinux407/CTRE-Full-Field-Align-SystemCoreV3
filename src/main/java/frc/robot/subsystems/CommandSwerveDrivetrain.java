@@ -173,11 +173,18 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Me
 
     @Override
     public void addVisionMeasurement(
-        Pose2d visionRobotPoseMeters,
-        double timestampSeconds,
-        Matrix<N3, N1> visionMeasurementStdDevs
-    ) {
-        super.addVisionMeasurement(visionRobotPoseMeters, timestampSeconds, visionMeasurementStdDevs);
+            Pose2d visionRobotPoseMeters,
+            double timestampSeconds,
+            Matrix<N3, N1> visionMeasurementStdDevs) {
+        double fpgaNowSeconds = RobotController.getTime() / 1_000_000.0;
+        double ctNowSeconds = Utils.getCurrentTimeSeconds();
+        double convertedTime = timestampSeconds + (ctNowSeconds - fpgaNowSeconds);
+
+        super.addVisionMeasurement(
+            visionRobotPoseMeters,
+            convertedTime,
+            visionMeasurementStdDevs
+        );
     }
 
     @Override

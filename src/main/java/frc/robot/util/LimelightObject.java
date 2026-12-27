@@ -52,10 +52,10 @@ public class LimelightObject {
     }
 
     public double getTimeStamps() {
-        return limelightInfoBlue.timestampSeconds;
+        return getTimeStamps(true);
     }
 
     public double getTimeStamps(boolean alliance) {
-        return alliance ? limelightInfoBlue.timestampSeconds : limelightInfoRed.timestampSeconds;
+        return (alliance ? limelightInfoBlue.timestampSeconds : limelightInfoRed.timestampSeconds)/1000;
     }
 }

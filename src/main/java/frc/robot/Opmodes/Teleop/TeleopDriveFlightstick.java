@@ -2,6 +2,7 @@ package frc.robot.Opmodes.Teleop;
 
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandGamepad;
+import org.wpilib.command3.button.CommandJoystick;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.math.linalg.VecBuilder;
@@ -16,8 +17,8 @@ import frc.robot.Opmodes.ButtonBindings;
 import frc.robot.util.LimelightObject;
 import frc.robot.util.ToBlue;
 
-@Teleop(name = "Main Teleop")
-public class TeleopDrive extends PeriodicOpMode {
+@Teleop(name = "Teleop Controller")
+public class TeleopDriveFlightstick extends PeriodicOpMode {
     private final Robot robot;
     private final LimelightObject FL = new LimelightObject(Constants.LimelightConstants.llName);
     private final LimelightObject FR = new LimelightObject(Constants.LimelightConstants.llName2);
@@ -32,11 +33,13 @@ public class TeleopDrive extends PeriodicOpMode {
 
     private final CommandGamepad m_driverController =
             new CommandGamepad(Constants.OperatorConstants.kDriverControllerPort);
+    private final CommandJoystick m_driverStick =
+        new CommandJoystick(Constants.OperatorConstants.kDriverControllerPort);
 
-    public TeleopDrive(Robot robot) {
+    public TeleopDriveFlightstick(Robot robot) {
         this.robot = robot;
         
-        ButtonBindings.mainTeleopButtons(m_driverController, robot, m_fieldTarget);
+        ButtonBindings.TeleopFlightstickButtons(m_driverController, robot, m_fieldTarget,m_driverStick);
     }
 
     @Override
@@ -72,16 +75,16 @@ public class TeleopDrive extends PeriodicOpMode {
         BR.update(gyro);
 
         if (FL.isNotNull(alliance, gyro) && FL.pose(alliance) != null) {
-            robot.drivetrain.addVisionMeasurement(FL.pose(alliance), FL.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
+            robot.drivetrain.addVisionMeasurement(FL.pose(alliance), FL.getTimeStamps(alliance), VecBuilder.fill(0.7, 0.7, 9999999));
         }
         if (FR.isNotNull(alliance, gyro) && FR.pose(alliance) != null) {
-            robot.drivetrain.addVisionMeasurement(FR.pose(alliance), FR.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
+            robot.drivetrain.addVisionMeasurement(FR.pose(alliance), FR.getTimeStamps(alliance), VecBuilder.fill(0.7, 0.7, 9999999));
         }
         if (BR.isNotNull(alliance, gyro) && BR.pose(alliance) != null) {
-            robot.drivetrain.addVisionMeasurement(BR.pose(alliance), BR.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
+            robot.drivetrain.addVisionMeasurement(BR.pose(alliance), BR.getTimeStamps(alliance), VecBuilder.fill(0.7, 0.7, 9999999));
         }
         if (BL.isNotNull(alliance, gyro) && BL.pose(alliance) != null) {
-            robot.drivetrain.addVisionMeasurement(BL.pose(alliance), BL.getTimeStamps(), VecBuilder.fill(0.7, 0.7, 9999999));
+            robot.drivetrain.addVisionMeasurement(BL.pose(alliance), BL.getTimeStamps(alliance), VecBuilder.fill(0.7, 0.7, 9999999));
         }
         m_fieldTrue.setRobotPose(robot.drivetrain.getPose());
         if(!(alliance)){
@@ -89,6 +92,19 @@ public class TeleopDrive extends PeriodicOpMode {
         }
         
         Telemetry.log("Field True", m_fieldTrue);
+        // Temporarily in TeleopDrive.java to verify the pose snaps to (5.0, 5.0):
+if (FL.isNotNull(alliance, gyro) && FL.pose(alliance) != null) {
+    robot.drivetrain.addVisionMeasurement(
+        FL.pose(alliance),
+        com.ctre.phoenix6.Utils.getCurrentTimeSeconds(),
+        VecBuilder.fill(0.1, 0.1, 9999999)
+    );
+}
+        System.out.println(
+    "llTs=" + FL.getTimeStamps(alliance) +
+    " dtTs=" + robot.drivetrain.getState().Timestamp +
+    " pose=" + robot.drivetrain.getPose()
+);
         Scheduler.getDefault().run();
     }
 
