@@ -35,7 +35,7 @@ public class TeleopDrive extends PeriodicOpMode {
 
     public TeleopDrive(Robot robot) {
         this.robot = robot;
-        Telemetry.log("Target Field", m_fieldTarget);
+        
         ButtonBindings.mainTeleopButtons(m_driverController, robot, m_fieldTarget);
     }
 

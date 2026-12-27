@@ -49,7 +49,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Me
             state -> SignalLogger.writeString("SysIdTranslation_State", state.toString())
         ),
         new SysIdRoutine.SysIdMechanism(
-            output -> setControl(m_translationCharacterization.withVolts(output)),
+            output -> setControl(m_translationCharacterization.withVoltage(output.in(Volts))),
             null,
             this
         )
@@ -64,7 +64,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Me
             state -> SignalLogger.writeString("SysIdSteer_State", state.toString())
         ),
         new SysIdRoutine.SysIdMechanism(
-            volts -> setControl(m_steerCharacterization.withVolts(volts)),
+            volts -> setControl(m_steerCharacterization.withVoltage(volts.in(Volts))),
             null,
             this
         )
@@ -186,18 +186,18 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Me
     }
 
     public void GyroReset() {
-        this.getPigeon2().setYaw(0);
+        this.getPigeon().setYaw(0);
         this.resetRotation(Rotation2d.ZERO);
     }
 
     public double[] GyroGet() {
         double[] returnVar = {0, 0, 0, 0, 0, 0};
         returnVar[0] = this.getState().Pose.getRotation().getDegrees();
-        returnVar[1] = this.getPigeon2().getAngularVelocityZWorld().getValueAsDouble();
-        returnVar[2] = this.getPigeon2().getPitch().getValueAsDouble();
-        returnVar[3] = this.getPigeon2().getAngularVelocityYWorld().getValueAsDouble();
-        returnVar[4] = this.getPigeon2().getRoll().getValueAsDouble();
-        returnVar[5] = this.getPigeon2().getAngularVelocityXWorld().getValueAsDouble();
+        returnVar[1] = this.getPigeon().getAngularVelocityZWorld().getValueAsDouble();
+        returnVar[2] = this.getPigeon().getPitch().getValueAsDouble();
+        returnVar[3] = this.getPigeon().getAngularVelocityYWorld().getValueAsDouble();
+        returnVar[4] = this.getPigeon().getRoll().getValueAsDouble();
+        returnVar[5] = this.getPigeon().getAngularVelocityXWorld().getValueAsDouble();
         return returnVar;
     }
     public Pose2d getPose(){

@@ -3,31 +3,44 @@ package frc.robot.Opmodes;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandGamepad;
 import org.wpilib.command3.button.RobotModeTriggers;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchState;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.smartdashboard.Field2d;
+import org.wpilib.tunable.Tunable;
+import org.wpilib.tunable.TunableDouble;
 
 import frc.robot.Constants;
 import frc.robot.Robot;
 import org.wpilib.telemetry.Telemetry;
-
-
-
-
+import frc.robot.util.ToBlue;
 
 public final class ButtonBindings {
+    private static final ToBlue m_toBlue = new ToBlue();
+    static boolean alliance=true;
+    
+    
+
     private ButtonBindings() {}
+
+    private static void updateTargetField(Field2d targetField, int index) {
+        var allianceOpt = MatchState.getAlliance();
+        Pose2d target = new Pose2d(Constants.AutoAlignConstants.targetX[index],Constants.AutoAlignConstants.targetY[index],Rotation2d.fromDegrees(Constants.AutoAlignConstants.targetRotation[index]));
+        targetField.setRobotPose(target);
+        alliance = !(allianceOpt.isPresent() && allianceOpt.get() == Alliance.RED);
+        if(!alliance){
+            targetField.setRobotPose(m_toBlue.convert(target));
+        }
+        Telemetry.log("Target Field",targetField);
+    }
 
     public static void mainTeleopButtons(CommandGamepad driver, Robot robot, Field2d targetField) {
         // Tracks the active index in Constants.AutoAlignConstants
         int[] targetIndex = { 0 };
 
         // Display the starting target (index 0) on the field immediately
-        targetField.setRobotPose(new Pose2d(
-            Constants.AutoAlignConstants.targetX[targetIndex[0]],
-            Constants.AutoAlignConstants.targetY[targetIndex[0]],
-            Rotation2d.fromDegrees(Constants.AutoAlignConstants.targetRotation[targetIndex[0]])
-        ));
+        updateTargetField(targetField, targetIndex[0]);
 
         // Default teleop drive
         robot.drivetrain.setDefaultCommand(
@@ -44,22 +57,13 @@ public final class ButtonBindings {
             robot.drivetrain.applyRequest("Disabled Idle", () -> robot.idle)
         );
 
-       
         // Button 1: cycle index by 1 and update the target pose on the field
-        
         driver.button(Constants.OperatorConstants.alignCommand)
             .onTrue(
-                
                 Command.noRequirements(coroutine -> {
-                    System.out.println("robot");
-                    targetIndex[0] = (targetIndex[0] + 1) % Constants.AutoAlignConstants.targetX.length;
                     
-                    targetField.setRobotPose(new Pose2d(
-                        Constants.AutoAlignConstants.targetX[targetIndex[0]],
-                        Constants.AutoAlignConstants.targetY[targetIndex[0]],
-                        Rotation2d.fromDegrees(Constants.AutoAlignConstants.targetRotation[targetIndex[0]])
-                    ));
-                    Telemetry.log("Target Field",targetField);
+                    targetIndex[0] = (targetIndex[0] + 1) % Constants.AutoAlignConstants.targetX.length;
+                    updateTargetField(targetField, targetIndex[0]);
                 }).named("Cycle Target Pose")
             );
 
@@ -67,14 +71,12 @@ public final class ButtonBindings {
         driver.button(Constants.OperatorConstants.AutoAlign2)
             .whileTrue(
                 robot.drivetrain.runRepeatedly(() -> {
-                    int idx = targetIndex[0];
-                    double targetX = Constants.AutoAlignConstants.targetX[idx];
-                    double targetY = Constants.AutoAlignConstants.targetY[idx];
-                    double targetRot = Constants.AutoAlignConstants.targetRotation[idx];
+                    int index = targetIndex[0];
+                    double targetX = Constants.AutoAlignConstants.targetX[index];
+                    double targetY = Constants.AutoAlignConstants.targetY[index];
+                    double targetRot = Constants.AutoAlignConstants.targetRotation[index];
 
-                    targetField.setRobotPose(
-                        new Pose2d(targetX, targetY, Rotation2d.fromDegrees(targetRot))
-                    );
+                    updateTargetField(targetField, index);
 
                     robot.align.goTo(robot.drivetrain, robot.drive, targetX, targetY, targetRot);
                 }).named("Auto Align")
