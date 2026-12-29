@@ -90,21 +90,7 @@ public class TeleopDriveController extends PeriodicOpMode {
         if(!(alliance)){
             m_fieldTrue.setRobotPose(m_toBlue.convert(robot.drivetrain.getPose()));
         }
-        
-        Telemetry.log("Field True", m_fieldTrue);
-        // Temporarily in TeleopDrive.java to verify the pose snaps to (5.0, 5.0):
-if (FL.isNotNull(alliance, gyro) && FL.pose(alliance) != null) {
-    robot.drivetrain.addVisionMeasurement(
-        FL.pose(alliance),
-        com.ctre.phoenix6.Utils.getCurrentTimeSeconds(),
-        VecBuilder.fill(0.1, 0.1, 9999999)
-    );
-}
-        System.out.println(
-    "llTs=" + FL.getTimeStamps(alliance) +
-    " dtTs=" + robot.drivetrain.getState().Timestamp +
-    " pose=" + robot.drivetrain.getPose()
-);
+        Telemetry.log("Field True", m_fieldTrue);     
         Scheduler.getDefault().run();
     }
 

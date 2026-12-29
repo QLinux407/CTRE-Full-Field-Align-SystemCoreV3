@@ -17,7 +17,7 @@ import frc.robot.Opmodes.ButtonBindings;
 import frc.robot.util.LimelightObject;
 import frc.robot.util.ToBlue;
 
-@Teleop(name = "Teleop Controller")
+@Teleop(name = "Teleop Flightstick")
 public class TeleopDriveFlightstick extends PeriodicOpMode {
     private final Robot robot;
     private final LimelightObject FL = new LimelightObject(Constants.LimelightConstants.llName);
@@ -31,15 +31,14 @@ public class TeleopDriveFlightstick extends PeriodicOpMode {
     private final Field2d m_fieldTrue = new Field2d();
     private final ToBlue m_toBlue = new ToBlue();
 
-    private final CommandGamepad m_driverController =
-            new CommandGamepad(Constants.OperatorConstants.kDriverControllerPort);
+    
     private final CommandJoystick m_driverStick =
         new CommandJoystick(Constants.OperatorConstants.kDriverControllerPort);
 
     public TeleopDriveFlightstick(Robot robot) {
         this.robot = robot;
         
-        ButtonBindings.TeleopFlightstickButtons(m_driverController, robot, m_fieldTarget,m_driverStick);
+        ButtonBindings.TeleopFlightstickButtons(robot, m_fieldTarget,m_driverStick);
     }
 
     @Override
@@ -92,19 +91,8 @@ public class TeleopDriveFlightstick extends PeriodicOpMode {
         }
         
         Telemetry.log("Field True", m_fieldTrue);
-        // Temporarily in TeleopDrive.java to verify the pose snaps to (5.0, 5.0):
-if (FL.isNotNull(alliance, gyro) && FL.pose(alliance) != null) {
-    robot.drivetrain.addVisionMeasurement(
-        FL.pose(alliance),
-        com.ctre.phoenix6.Utils.getCurrentTimeSeconds(),
-        VecBuilder.fill(0.1, 0.1, 9999999)
-    );
-}
-        System.out.println(
-    "llTs=" + FL.getTimeStamps(alliance) +
-    " dtTs=" + robot.drivetrain.getState().Timestamp +
-    " pose=" + robot.drivetrain.getPose()
-);
+        
+        
         Scheduler.getDefault().run();
     }
 

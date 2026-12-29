@@ -15,7 +15,7 @@ import frc.robot.Constants;
 import frc.robot.Config.MotorConfigs;
 
 public class MotorSystem implements Mechanism {
-    private CANBus can = new CANBus("canivore");
+    private CANBus can = new CANBus("Mechanisms");
     private final TalonFX motor=new TalonFX(Constants.CID.motor,can);
     private final PositionVoltage positionRequest = new PositionVoltage(0);
     private final NeutralOut neutralRequest = new NeutralOut();

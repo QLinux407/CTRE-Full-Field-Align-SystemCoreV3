@@ -49,8 +49,8 @@ public final class ButtonBindings {
             robot.drivetrain.applyRequest("Teleop Drive", () ->
                 
                 robot.drive
-                    .withVelocityX(-driver.getY() * robot.maxSpeed * Math.clamp(((driver.getThrottle()+1)/2),0,0.9))
-                    .withVelocityY(-driver.getX() * robot.maxSpeed * Math.clamp(((driver.getThrottle()+1)/2),0,0.9))
+                    .withVelocityX(-driver.getY() * robot.maxSpeed * Math.clamp(((driver.getThrottle()+1)/2),0.1,0.9))
+                    .withVelocityY(-driver.getX() * robot.maxSpeed * Math.clamp(((driver.getThrottle()+1)/2),0.1,0.9))
                     .withRotationalRate(-driver.getTwist() * robot.maxAngularRate * Math.clamp(((driver.getThrottle()+1)/2),0,0.9))
             )
         );
@@ -62,15 +62,15 @@ public final class ButtonBindings {
         );
 
         // Button 1: cycle index by 1 and update the target pose on the field
-        new Trigger(() -> driver.getJoystick().getRawButton(Constants.OperatorConstants.alignCommand))
+        new Trigger(() -> driver.getJoystick().getRawButton(Constants.OperatorConstants.cycle))
             .onTrue(
                 Command.noRequirements(coroutine -> {
-                    targetIndex[0] = (targetIndex[0] + 1) % Constants.AutoAlignConstants.targetX.length;
+                    targetIndex[0] = (targetIndex[0] + 1) % (Constants.AutoAlignConstants.targetX.length-1);
                     updateTargetField(targetField, targetIndex[0]);
             }).named("Cycle Target Pose")
         );
         // Button 2: while held, auto-align to the currently selected target on targetField
-        new Trigger(() -> driver.getJoystick().getRawButton(Constants.OperatorConstants.AutoAlign2))
+        new Trigger(() -> driver.getJoystick().getRawButton(Constants.OperatorConstants.align))
             .whileTrue(
                 robot.drivetrain.runRepeatedly(() -> {
                     int index = targetIndex[0];

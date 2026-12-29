@@ -30,8 +30,7 @@ public class AutoAlign implements Mechanism {
 
     public AutoAlign() {
         rotationPidController.enableContinuousInput(-180, 180);
-        xPidController.setTolerance(0.005);
-        yPidController.setTolerance(0.005);
+        
         
     }
 
@@ -60,11 +59,7 @@ public class AutoAlign implements Mechanism {
             x *= scale;
             y *= scale;
         }
-        // if (speed < Constants.AutoAlignConstants.MinSpeed) {
-        //     double scale = speed/Constants.AutoAlignConstants.MinSpeed ;
-        //     x *= scale;
-        //     y *= scale;
-        // }
+      
 
         double maxAngular = Constants.AutoAlignConstants.MaxAngularSpeed;
         rotation = Math.clamp(rotation, -maxAngular, maxAngular);
